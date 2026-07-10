@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+  --animate-power-pulse: power-pulse 1.05s ease-in-out infinite;
+}
+
+@keyframes power-pulse {
+  0%,
+  100% {
+    filter: brightness(1);
+    transform: scale(1.06);
+  }
+  50% {
+    filter: brightness(1.35);
+    transform: scale(1.1);
+  }
+}
+
+@keyframes hologram-scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #02040a;
+  }
+
+  body {
+    font-family: var(--font-mono), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Prevent accidental blue selection flash during gameplay */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .animate-power-pulse {
+    animation: var(--animate-power-pulse);
+  }
+
+  .hologram-scan {
+    animation: hologram-scan 4.5s linear infinite;
+  }
+}
